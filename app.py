@@ -22,6 +22,25 @@ import matplotlib.cm as cm
 import matplotlib.colors as mcolors
 import seaborn as sns
 import streamlit as st
+
+# Top navigation
+page = st.radio(
+    "Navigate",
+    ["🏠  Overview",
+     "📊  Task 1 — EDA",
+     "🔤  Task 2 — Text Engineering",
+     "🤖  Task 3 — Baseline Model",
+     "🧠  Task 4 — Attention Model",
+     "📐  Task 5 — Positional Encoding",
+     "🔄  Task 6 — Clause Analysis",
+     "🔍  Task 7 — Attention Analysis",
+     "⚡  Task 8 — Dashboard"],
+    index=0,
+    horizontal=True,
+    label_visibility="collapsed",
+    key="top_nav"
+)
+st.markdown("<hr>", unsafe_allow_html=True)
 import plotly.graph_objects as go
 import plotly.express as px
 from collections import Counter
@@ -430,7 +449,9 @@ def artefact_plot(filename):
 # ══════════════════════════════════════════════════════════════════════════════
 # Sidebar Navigation
 # ══════════════════════════════════════════════════════════════════════════════
-with st.sidebar:
+# Duplicate navigation block removed – navigation defined at top of file
+
+
     st.markdown("""
     <div style="text-align:center; padding: 20px 0 16px 0;">
       <div style="font-size:2.5rem; margin-bottom:8px;">⚖️</div>
