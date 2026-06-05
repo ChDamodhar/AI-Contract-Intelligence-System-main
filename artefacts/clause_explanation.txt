@@ -1,0 +1,29 @@
+
+TASK 6 — CLAUSE UNDERSTANDING ANALYSIS
+========================================
+
+Contract A: "Payment shall be made within 30 days."
+Contract B: "Within 30 days payment shall be made."
+
+OBSERVATION:
+  Both sentences contain exactly the same 7 words.
+  A bag-of-words or simple embedding model would produce IDENTICAL
+  representations for both — losing semantic order information.
+
+WHY POSITIONAL ENCODING HELPS:
+  ┌──────────┬──────────┬────────────────────────────────────────┐
+  │ Word     │ Pos in A │ Pos in B                               │
+  ├──────────┼──────────┼────────────────────────────────────────┤
+  │ payment  │    0     │ 3   ← different position → different PE│
+  │ within   │    4     │ 0   ← different position → different PE│
+  │ 30       │    5     │ 1   ← different position → different PE│
+  │ days     │    6     │ 2   ← different position → different PE│
+  └──────────┴──────────┴────────────────────────────────────────┘
+
+RESULT:
+  Even though the words are identical, their combined
+  (embedding + positional encoding) vectors differ.
+  The model can therefore learn that:
+    • "Payment … 30 days" puts the subject first (direct statement)
+    • "Within 30 days … payment" begins with a time-condition (subordinate)
+  These carry subtly different legal implications.

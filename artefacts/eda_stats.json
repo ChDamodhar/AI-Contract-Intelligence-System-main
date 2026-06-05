@@ -1,0 +1,22 @@
+{
+  "total_contracts": 1500,
+  "clause_types": 5,
+  "clause_type_names": [
+    "Confidentiality",
+    "Liability",
+    "Non-Compete",
+    "Payment",
+    "Termination"
+  ],
+  "avg_length_words": 18.9,
+  "avg_length_chars": 127.2,
+  "label_distribution": {
+    "Confidentiality": 311,
+    "Termination": 304,
+    "Payment": 303,
+    "Liability": 294,
+    "Non-Compete": 288
+  },
+  "longest_text": "The parties agree that In the event of a material breach, the non-breaching party may terminate this contract with 60 days notice. This provision shall be strictly enforced.",
+  "shortest_text": "Post-termination obligations including confidentiality shall survive the expiration of this agreement."
+}
